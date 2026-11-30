@@ -52,7 +52,8 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "api.healthcheck",
-    "members.apps.MembersConfig"
+    "members.apps.MembersConfig",
+    "election",
 ]
 
 MIDDLEWARE = [
