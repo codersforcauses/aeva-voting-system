@@ -18,8 +18,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-
-
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -163,10 +161,10 @@ STATICFILES_DIRS = ("static",)
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-#configure email settings for development
-EMAIL_HOST=os.environ.get("EMAIL_HOST","localhost")
-EMAIL_PORT=int(os.environ.get("EMAIL_PORT", 1025))
-EMAIL_HOST_USER=os.environ.get("EMAIL_HOST_USER","")
-EMAIL_HOST_PASSWORD=os.environ.get("EMAIL_HOST_PASSWORD","")
-EMAIL_USE_TLS=os.environ.get("EMAIL_USE_TLS", "False") == "True"
-DEFAULT_FROM_EMAIL=os.environ.get("DEFAULT_FROM_EMAIL", "noreply@example.com")
+# Email settings
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", 1025))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "False") == "True"
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "noreply@example.com")
