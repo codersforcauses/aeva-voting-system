@@ -171,3 +171,45 @@ class Ballot(models.Model):
 
     def __str__(self):
         return str(self.id)
+
+
+class BallotSelection(models.Model):
+    pk = models.CompositePrimaryKey(
+        "ballot_id",
+        "candidate_id",
+    )
+
+    ballot = models.ForeignKey(
+        Ballot,
+        on_delete=models.PROTECT,
+        related_name="selections",
+    )
+
+    # TODO: Candidate not yet implemented
+    candidate = models.ForeignKey(
+        "election.Candidate",
+        on_delete=models.PROTECT,
+        related_name="ballot_selections",
+    )
+
+    election_position = models.ForeignKey(
+        ElectionPosition,
+        on_delete=models.PROTECT,
+        related_name="ballot_selections",
+    )
+
+    class Meta:
+        db_table = "ballot_selection"
+
+# TODO: Add composite foreign keys via a RunSQL migration
+# once Candidate (issue #52) is merged and the required
+# tables and unique constraints are available.
+#
+# (ballot_id, election_position_id)
+#     -> ballot (id, election_position_id)
+#
+# (candidate_id, election_position_id)
+#     -> candidate (id, election_position_id)
+
+    def __str__(self):
+        return f"{self.ballot_id} - {self.candidate_id}"
