@@ -52,6 +52,16 @@
   padding: "2rem";
 }
 
+
+/*
+  Color theme for the AEVA voting page,
+  Primary color is the 100% opacity of AEVA dark blue found on style page, with a corresponding white forground
+  Secondary color is a 25% opacity version of AEVA bright blue, forground text is very dark/black blue
+  Danger color is red, with whte forground text
+
+  To use these colors, use a relevant color tag such as `bg-primary` or `text-secondary-foreground` as a tailwind class
+  on the element.
+*/
 @layer base {
   :root {
     --background: 0 0% 100%;
