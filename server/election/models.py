@@ -1,4 +1,5 @@
 from django.db import models
+import uuid
 
 
 class Election(models.Model):
@@ -144,3 +145,29 @@ class ElectionPosition(models.Model):
 
     def __str__(self):
         return self.label or self.committee_position.name
+
+
+class Ballot(models.Model):
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False,
+    )
+
+    election_position = models.ForeignKey(
+        ElectionPosition,
+        on_delete=models.PROTECT,
+        related_name="ballots",
+    )
+
+    class Meta:
+        db_table = "ballot"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["id", "election_position"],
+                name="ballot_id_election_position_unique",
+            ),
+        ]
+
+    def __str__(self):
+        return str(self.id)
