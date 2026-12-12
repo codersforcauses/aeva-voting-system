@@ -31,6 +31,7 @@ The easiest way to get started is using the VS Code Dev Container:
    - Frontend: [http://localhost:3000](http://localhost:3000)
    - Backend API: [http://localhost:8000](http://localhost:8000)
    - Admin panel: [http://localhost:8000/admin](http://localhost:8000/admin)
+   - Mailpit inbox: [http://localhost:8025](http://localhost:8025)
 
 ---
 ## Local Development Setup
