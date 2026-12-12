@@ -43,7 +43,7 @@ class MemberModelTests(TestCase):
         )
 
     def test_str_returns_full_name_and_email(self):
-        self.assertEqual(str(self.member), "Jane Doe jane@example.com")
+        self.assertEqual(str(self.member), "Jane Doe <jane@example.com>")
 
     def test_defaults(self):
         self.assertEqual(self.member.role, MemberRole.VOTER)
