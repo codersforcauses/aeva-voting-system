@@ -144,3 +144,30 @@ class ElectionPosition(models.Model):
 
     def __str__(self):
         return self.label or self.committee_position.name
+
+
+class Attendence(models.Model):
+    election_id = models.ForeignKey(
+        Election,
+        on_delete=models.PROTECT,
+        related_name="attendences",
+    )
+
+    # TODO: Enable once the members app is merged
+    member_id = models.ForeignKey(
+        "members.Member",
+        on_delete=models.PROTECT,
+        related_name="attendences",
+    )
+
+    class Meta:
+        db_table = "attendence"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["election_id", "member_id"],
+                name="unique_attendence",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.member_id} attended {self.election_id}"
