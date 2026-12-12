@@ -171,3 +171,49 @@ class Attendence(models.Model):
 
     def __str__(self):
         return f"{self.member_id} attended {self.election_id}"
+
+
+class ProxyAppointment(models.Model):
+    election_id = models.ForeignKey(
+        Election,
+        on_delete=models.PROTECT,
+        related_name="proxy_elections",
+    )
+
+    # TODO: Enable once the members app is merged
+    grantor_id = models.ForeignKey(
+        "members.Member",
+        on_delete=models.PROTECT,
+        related_name="proxy_grants",
+    )
+
+    # TODO: Enable once the members app is merged
+    grantee_id = models.ForeignKey(
+        "members.Member",
+        on_delete=models.PROTECT,
+        related_name="proxy_appointments",
+    )
+
+    class Meta:
+        db_table = "proxy_appointment"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["election_id", "grantor_id"],
+                name="unique_proxy_appointment",
+            ),
+            models.UniqueConstraint(
+                fields=["election_id", "grantee_id"],
+                name="unique_grantee_per_election",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(
+                    grantor_id=models.F("grantee_id")
+                ),
+                name="grantor_cannot_be_grantee",
+            ),
+        ]
+
+    def __str__(self):
+        return (f"{self.grantor_id} appointed {self.grantee_id}"
+                f"as proxy for {self.election_id}"
+                )
