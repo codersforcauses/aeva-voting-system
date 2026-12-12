@@ -55,7 +55,7 @@ export default function Navbar() {
     <nav className="bg-primary relative flex h-30 items-center">
       <Link href="https://www.aeva.asn.au/" className="relative h-full w-40">
         <Image
-          src="/AEVA submark logo.svg"
+          src="/AEVA submark logo - reverse.svg"
           alt="AEVA logo"
           fill
           loading="eager"
