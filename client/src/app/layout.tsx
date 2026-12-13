@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
 import Providers from "@/components/main/providers";
+import Navbar from "@/components/ui/navbar";
 
 export const metadata: Metadata = {
   title: "Template - Please rename to project",
@@ -20,6 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <Navbar></Navbar>
         <main className={`${inter.variable} text-soil-800 font-sans`}>
           <Providers>{children}</Providers>
         </main>
