@@ -89,16 +89,13 @@ class ElectionPosition(models.Model):
         choices=Level.choices,
     )
 
-    # Branch or sub-branch associated with the position
-    # TODO: Enable once the members app is merged
-    # TODO: Confirm support for hierarchical branches,
-    # EX: VIC branch and Geelong sub-branch
-    # branch = models.ForeignKey(
-    #     "members.Branch",
-    #     on_delete=models.PROTECT,
-    #     null=True,
-    #     blank=True,
-    # )
+    branch = models.ForeignKey(
+        "members.Branch",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="election_positions",
+    )
 
     # Optional position-specific display label
     label = models.CharField(
@@ -129,6 +126,14 @@ class ElectionPosition(models.Model):
                 condition=models.Q(seats_available__gt=0),
                 name="election_position_positive_seats",
             ),
+
+            models.CheckConstraint(
+                condition=(
+                    models.Q(level="national", branch__isnull=True)
+                    | models.Q(level="branch", branch__isnull=False)
+                ),
+                name="election_position_level_branch_consistency",
+            )
         ]
 
     # TODO: Confirm consistency rules between level, branch
