@@ -20,6 +20,10 @@ class Election(models.Model):
 
     opened_at = models.DateTimeField(null=True, blank=True)
     closed_at = models.DateTimeField(null=True, blank=True)
+    # Minimum numerical attendance threshold for quorum
+    # TODO: Confirm quorum calculation, including rounding
+    # TODO: Implement quorum validation involving director attendance
+    # and proxy representation
     quorum_required = models.PositiveIntegerField(null=True, blank=True)
 
     class Meta:
@@ -49,7 +53,7 @@ class Election(models.Model):
         ]
 
     # TODO: Validate timestamp consistency with election status.
-    # TODO: Implement and enforce valid election status transitions.
+    # TODO: Implement and enforce valid election status transitions
 
     def __str__(self):
         return self.title
@@ -67,12 +71,14 @@ class CommitteePosition(models.Model):
 
 
 class ElectionPosition(models.Model):
-    # TODO: Confirm organisational levels and sub-branch treatment
+    # TODO: Confirm whether sub-branches require a separate level
+    # or hierarchical branch support
     class Level(models.TextChoices):
         NATIONAL = "national", "National"
         BRANCH = "branch", "Branch"
 
-    # TODO: Confirm electorate types and voting eligibility rules
+    # TODO: Confirm whether branch positions can be voted on
+    # by all eligible members or only members of that branch
     class Electorate(models.TextChoices):
         ALL_MEMBERS = "all_members", "All Members"
         BRANCH_MEMBERS = "branch_members", "Branch Members"
@@ -96,6 +102,7 @@ class ElectionPosition(models.Model):
         choices=Level.choices,
     )
 
+    # Branch associated with the position
     branch = models.ForeignKey(
         "members.Branch",
         on_delete=models.PROTECT,
@@ -128,12 +135,14 @@ class ElectionPosition(models.Model):
         ordering = ["display_order", "id"]
 
         constraints = [
-            # Each contested position must have at least one seat.
+            # Each contested position must have at least one seat
             models.CheckConstraint(
                 condition=models.Q(seats_available__gt=0),
                 name="election_position_positive_seats",
             ),
 
+            # National positions have no branch
+            # Branch positions must have an associated branch
             models.CheckConstraint(
                 condition=(
                     models.Q(level="national", branch__isnull=True)
@@ -142,24 +151,38 @@ class ElectionPosition(models.Model):
                 name="election_position_level_branch_consistency",
             ),
 
+            # Ensure electorate has a valid value
             models.CheckConstraint(
                 condition=models.Q(
                     electorate__in=["all_members", "branch_members"]
                 ),
                 name="election_position_electorate_valid",
             ),
+
+            # National positions must be open to all eligible members
+            models.CheckConstraint(
+                condition=(
+                    models.Q(
+                        level="national",
+                        electorate="all_members",
+                    )
+                    | models.Q(level="branch")
+                ),
+                name="election_position_valid_level_electorate",
+            ),
         ]
 
-    # TODO: Confirm consistency rules between level, branch
-    # and electorate.
+    # TODO: Confirm electorate restrictions for branch positions
 
     # TODO: Confirm whether electorate scope requires a separate
-    # branch reference.
+    # branch reference
 
     # TODO: Confirm whether functional responsibilities are elected
-    # separately or assigned after the election.
+    # separately or assigned after the election
 
-    # TODO: Confirm position uniqueness requirements.
+    # TODO: Confirm whether multiple separately contested positions
+    # of the same committee role are allowed within an election
+    # and organisational unit
 
     def __str__(self):
         return self.label or self.committee_position.name
