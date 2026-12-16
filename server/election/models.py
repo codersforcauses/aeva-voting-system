@@ -39,6 +39,13 @@ class Election(models.Model):
                 ),
                 name="election_valid_closing_time",
             ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    status__in=["draft", "open", "closed", "published"]
+                ),
+                name="election_status_valid",
+            ),
         ]
 
     # TODO: Validate timestamp consistency with election status.
@@ -133,7 +140,14 @@ class ElectionPosition(models.Model):
                     | models.Q(level="branch", branch__isnull=False)
                 ),
                 name="election_position_level_branch_consistency",
-            )
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    electorate__in=["all_members", "branch_members"]
+                ),
+                name="election_position_electorate_valid",
+            ),
         ]
 
     # TODO: Confirm consistency rules between level, branch
