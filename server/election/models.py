@@ -170,6 +170,15 @@ class ElectionPosition(models.Model):
                 ),
                 name="election_position_valid_level_electorate",
             ),
+
+            # The same seat cannot be listed twice in one election
+            # NULL branch (national) must count as equal, or duplicates slip through
+            models.UniqueConstraint(
+                fields=["election", "level", "committee_position", "branch", "label"],
+                nulls_distinct=False,
+                name="election_position_unique_seat",
+                violation_error_message="This position already exists in this election.",
+            ),
         ]
 
     # TODO: Confirm electorate restrictions for branch positions

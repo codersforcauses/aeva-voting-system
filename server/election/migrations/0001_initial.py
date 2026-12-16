@@ -177,6 +177,12 @@ class Migration(migrations.Migration):
                         ),
                         name="election_position_valid_level_electorate",
                     ),
+                    models.UniqueConstraint(
+                        fields=("election", "level", "committee_position", "branch", "label"),
+                        name="election_position_unique_seat",
+                        nulls_distinct=False,
+                        violation_error_message="This position already exists in this election.",
+                    ),
                 ],
             },
         ),
