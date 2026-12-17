@@ -5,7 +5,7 @@ from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.utils import timezone
 
-from .models import Election
+from .models import Election, CommitteePosition
 
 
 class ElectionModelTests(TestCase):
@@ -83,3 +83,28 @@ class ElectionModelTests(TestCase):
 
         with self.assertRaises(IntegrityError), transaction.atomic():
             self.election.save()
+
+
+class CommitteePositionModelTests(TestCase):
+    def setUp(self):
+        self.position = CommitteePosition.objects.create(
+            code="CHAIR",
+            name="Chair",
+        )
+
+    def test_str_returns_name(self):
+        self.assertEqual(str(self.position), "Chair")
+
+    def test_code_unique(self):
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            CommitteePosition.objects.create(
+                code="CHAIR",
+                name="Other Position",
+            )
+
+    def test_name_unique(self):
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            CommitteePosition.objects.create(
+                code="OTHER",
+                name="Chair",
+            )
