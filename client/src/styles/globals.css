@@ -22,6 +22,28 @@
   --color-popover-foreground: hsl(var(--popover-foreground));
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
+
+  /* Shared Alert text and icon colour. */
+  --color-alert-foreground: #1e1e1e;
+
+  /* Each pair sets the background and border for one Alert variant.
+     For example, --color-alert-info supplies the bg-alert-info class. */
+  --color-alert-info: #ddebfd;
+  --color-alert-info-border: #111f41;
+
+  --color-alert-caution: #ffdf99;
+  --color-alert-caution-border: #dba100;
+
+  --color-alert-error: #ffc3c3;
+  --color-alert-error-border: #863535;
+
+  --color-alert-success: #c4fab2;
+  --color-alert-success-border: #004f03;
+
+  /* The voting countdown has its own background and text colours. */
+  --color-alert-urgent: #fbf0f0;
+  --color-alert-urgent-foreground: #a33642;
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
