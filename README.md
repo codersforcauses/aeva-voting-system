@@ -181,7 +181,46 @@ npm run typecheck
 
 # Format code
 npm run format
+
+# Run tests and watch for file changes
+npm run test
+
+# Run tests once
+npm run test:run
 ```
+### Creating New Tests,
+
+To create a new component test, name the file *.test.tsx, where
+*.tsx is the name of the component.
+
+```
+// Tests whether button works when clicked
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, it, vi } from "vitest";
+
+import { Button } from "@/components/ui/button";
+
+// Tests whether button works when clicked
+it("calls onClick when the user clicks it", async () => {
+  const user = userEvent.setup();
+  const onClick = vi.fn();
+  render(<Button onClick={onClick}>Save</Button>);
+
+  await user.click(screen.getByRole("button", { name: "Save" }));
+
+  expect(onClick).toHaveBeenCalledTimes(1);
+});
+```
+This is an example test for the button element that tests if
+the OnClick function is properly called when clicked.
+
+We first create a user event from the React Testing library, and
+a mock function provided by Vitest, then we render the button component
+and use the user event we created to click on the button. Finally, we
+assert that we have clicked on the button.
+
+See additional testing features in the [React Testing Library API](https://testing-library.com/docs/react-testing-library/api), and [Vitest documentation](https://vitest.dev/guide/)
 
 ---
 
